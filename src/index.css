@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --dn-bg: #EEF0FF;
+  --dn-bg-secondary: #E8EEFF;
+  --dn-sidebar: #171A3A;
+  --dn-surface-blue: #DCE8FF;
+  --dn-surface-teal: #D5F5ED;
+  --dn-surface-amber: #FFF0D3;
+  --dn-surface-violet: #EDE2FF;
+  --dn-surface-pink: #FFE2F0;
+  --dn-surface-elevated: #F6F7FF;
+
+  --dn-blue: #3B7BFF;
+  --dn-violet: #7C5CFA;
+  --dn-teal: #0F9F8A;
+  --dn-amber: #E58E17;
+  --dn-pink: #DF4589;
+
+  --dn-gradient-brand: linear-gradient(135deg, #3478F6 0%, #6558F5 52%, #8B5CF6 100%);
+  --dn-gradient-hero: linear-gradient(135deg, #2563EB 0%, #5B4CF5 52%, #7C3AED 100%);
+  --dn-gradient-finance: linear-gradient(135deg, #0D9488 0%, #10B981 55%, #2563EB 100%);
+  --dn-gradient-calendar: linear-gradient(135deg, #7C3AED 0%, #A855F7 50%, #EC4899 100%);
+  --dn-gradient-lists: linear-gradient(135deg, #D97706 0%, #F59E0B 55%, #EA580C 100%);
+  --dn-gradient-notes: linear-gradient(135deg, #DB2777 0%, #EC4899 50%, #F43F5E 100%);
+}
+
+.dark {
+  --dn-bg: #080D1D;
+  --dn-bg-secondary: #0B1023;
+  --dn-sidebar: #0B1023;
+  --dn-surface-blue: #141D36;
+  --dn-surface-teal: #112636;
+  --dn-surface-amber: #241E2B;
+  --dn-surface-violet: #1C1A3D;
+  --dn-surface-pink: #281734;
+  --dn-surface-elevated: #1B2745;
+
+  --dn-blue: #4385FF;
+  --dn-violet: #9B72FF;
+  --dn-teal: #21C9AC;
+  --dn-amber: #FFBC55;
+  --dn-pink: #F47BAE;
+
+  --dn-gradient-brand: linear-gradient(135deg, #4385FF 0%, #7C5CFA 52%, #9B72FF 100%);
+  --dn-gradient-hero: linear-gradient(135deg, #1E3A8A 0%, #4338CA 52%, #6D28D9 100%);
+  --dn-gradient-finance: linear-gradient(135deg, #0F766E 0%, #21C9AC 55%, #4385FF 100%);
+  --dn-gradient-calendar: linear-gradient(135deg, #6D28D9 0%, #9B72FF 50%, #F47BAE 100%);
+  --dn-gradient-lists: linear-gradient(135deg, #B45309 0%, #F59E0B 55%, #FB923C 100%);
+  --dn-gradient-notes: linear-gradient(135deg, #9D174D 0%, #EC4899 50%, #F47BAE 100%);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--dn-bg);
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(67, 133, 255, 0.55);
+    outline-offset: 2px;
+  }
+}
+
+.dn-brand-gradient {
+  background-image: var(--dn-gradient-brand);
+}
+
+.dn-hero-gradient {
+  background-image: var(--dn-gradient-hero);
+}
+
+.dn-finance-gradient {
+  background-image: var(--dn-gradient-finance);
+}
+
+.dn-calendar-gradient {
+  background-image: var(--dn-gradient-calendar);
+}
+
+.dn-lists-gradient {
+  background-image: var(--dn-gradient-lists);
+}
+
+.dn-notes-gradient {
+  background-image: var(--dn-gradient-notes);
+}
+
+.dn-lifestyle-gradient {
+  background-image: var(--dn-gradient-calendar);
+}
+
+.dn-ambient-light {
+  background-color: #EEF0FF;
+  background-image:
+    radial-gradient(960px 480px at 8% -4%, rgba(67, 133, 255, 0.22), transparent 64%),
+    radial-gradient(840px 420px at 94% 2%, rgba(155, 114, 255, 0.20), transparent 64%),
+    radial-gradient(760px 380px at 20% 96%, rgba(33, 201, 172, 0.14), transparent 68%),
+    radial-gradient(640px 340px at 88% 92%, rgba(244, 123, 174, 0.14), transparent 68%);
+}
+
+.dark .dn-ambient-dark {
+  background-color: #080D1D;
+  background-image:
+    radial-gradient(960px 480px at 10% -6%, rgba(67, 133, 255, 0.20), transparent 66%),
+    radial-gradient(840px 420px at 92% 4%, rgba(155, 114, 255, 0.20), transparent 66%),
+    radial-gradient(720px 380px at 25% 96%, rgba(33, 201, 172, 0.12), transparent 70%),
+    radial-gradient(660px 340px at 86% 92%, rgba(244, 123, 174, 0.11), transparent 70%);
+}
+
+@keyframes dn-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dn-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dn-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.dn-page-enter {
+  animation: dn-fade-up 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dn-modal-enter {
+  animation: dn-modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dn-toast-enter {
+  animation: dn-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

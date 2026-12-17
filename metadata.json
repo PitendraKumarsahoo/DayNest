@@ -1,0 +1,6 @@
+{
+  "name": "DayNest",
+  "description": "Your Life. Your Tasks. Your Money. One Place. Personal life management platform for individuals and families.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
